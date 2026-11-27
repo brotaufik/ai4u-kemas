@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Enjin Prompt AI4U by BRO · Kursus AI4U KEMAS</title>
-<meta name="description" content="Isi formula PTKF secara ringkas, dapat prompt lengkap dalam Bahasa Melayu dan English untuk teks, imej, video, slaid, audio dan sumber NotebookLM.">
+<meta name="description" content="Isi formula PTKF secara ringkas, dapat prompt lengkap dalam Bahasa Melayu dan English untuk teks, imej, video, slaid, audio, sumber NotebookLM dan meta prompt.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI4U - AI UNTUK SEMUA">
 <meta property="og:title" content="Enjin Prompt AI4U by BRO · Kursus AI4U KEMAS">
@@ -73,7 +73,7 @@ h1 .by{color:#5ff0f0}
 :root[data-theme="light"] .btn.rst{color:var(--ink);border-color:var(--acc)}
 
 /* jenis output */
-.types{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.types{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 .tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--ln);background:linear-gradient(180deg,var(--c1),var(--c2));padding:12px 12px 11px;cursor:pointer;box-shadow:var(--sh);transition:transform .12s,border-color .12s}
 .tile:hover{transform:translateY(-2px);border-color:var(--ln2)}
 .tile .ic{font-size:26px;line-height:1}
@@ -214,7 +214,7 @@ body.embed .top,body.embed .foot{display:none}
 body.embed .wrap{max-width:none;padding:8px 12px 14px}
 body.embed .step{margin:8px 0 7px}
 body.embed .emb-open{display:inline-flex}
-body.embed .types{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+body.embed .types{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
 body.embed .tile{padding:8px 10px}
 body.embed .tile .ic{font-size:21px}
 body.embed .tile .ds{display:none}
@@ -222,7 +222,7 @@ body.embed .fbar{margin-top:10px}
 body.embed pre.out{max-height:max(150px,calc((100vh - 360px)/2))}
 body.embed .solo pre.out{max-height:max(240px,calc(100vh - 340px))}
 
-@media (max-width:1180px){.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1180px){.types{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:880px){
   .grid{grid-template-columns:1fr}
   .col-out{position:static}
@@ -238,6 +238,7 @@ body.embed .solo pre.out{max-height:max(240px,calc(100vh - 340px))}
   .top{padding:12px}
   h1{font-size:29px}
   .types{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .types .tile:last-child{grid-column:1/-1}
   .tile{padding:10px}
   .tile .ds{font-size:12px}
   .res .n{font-size:24px}
@@ -254,7 +255,7 @@ body.embed .solo pre.out{max-height:max(240px,calc(100vh - 340px))}
     <div>
       <span class="kick">AI4U · Kursus AI4U KEMAS</span>
       <h1>Enjin Prompt AI4U <span class="by">by BRO</span></h1>
-      <div class="sub">Isi formula <b>PTKF</b> secara ringkas. Enjin menyusun prompt lengkap dalam <b>Bahasa Melayu</b> dan <b>English</b> serentak, untuk teks, imej, video, slaid, audio dan sumber NotebookLM.</div>
+      <div class="sub">Isi formula <b>PTKF</b> secara ringkas. Enjin menyusun prompt lengkap dalam <b>Bahasa Melayu</b> dan <b>English</b> serentak, untuk teks, imej, video, slaid, audio, sumber NotebookLM dan meta prompt.</div>
     </div>
     <div class="tools">
       <button class="btn" type="button" id="bQr">📱 Buka di telefon</button>
@@ -504,6 +505,31 @@ sumber:{ic:"📚",n:"Sumber",d:"Soal jawab dokumen (NotebookLM)",nv:"",tools:[TO
     B.push(L1("F","FORMAT HASIL","OUTPUT FORMAT",[v.F&&{c:"F",k:"F",t:cap(v.F)},I("bhs","Bahasa: ","Language: ",v.bhs,bm)],bm));
     B.push(L1("X","KEKANGAN","CONSTRAINTS",m.kek.map(t=>({c:"X",k:"kek",t})),bm));
     B.push(L1("X","PERATURAN SUMBER","SOURCE RULES",p.map(t=>({c:"X",k:"pro",t})),bm));
+    return B}},
+
+meta:{ic:"🧩",n:"Meta prompt",d:"Prompt yang membina prompt",nv:"Buat prompt untuk: ",tools:[TOOL.gpt,TOOL.gem],dv:{bhs:"Bahasa Melayu standard"},dp:[0,1,2,3],
+  how:"Tampal dalam <b>ChatGPT</b> atau <b>Gemini</b>. AI akan bertanya dahulu (maksimum 3 soalan), kemudian memberi <b>prompt akhir</b> yang boleh anda salin dan guna semula. Diadaptasi daripada idea @sifuyik.",
+  core:{
+    P:{s:"Peranan",lb:"Peranan AI",q:"Siapa AI perlu jadi?",ph:"cth. pembina prompt yang teliti",ch:[c("pembina prompt yang teliti dan tidak meneka","a careful prompt builder who never guesses","Pembina prompt"),c("jurulatih AI untuk penjawat awam","an AI coach for civil servants","Jurulatih AI"),c("pakar penulisan rasmi kerajaan","an expert in Malaysian government writing","Pakar penulisan rasmi")]},
+    T:{s:"Tugasan",lb:"Tugasan prompt",q:"Prompt akhir itu untuk kerja apa?",ph:"cth. draf surat jemputan rasmi kepada Ketua Kampung",ch:[c("draf surat jemputan rasmi kepada Ketua Kampung","drafting an official invitation letter to a village head","Surat jemputan"),c("laporan program komuniti bulanan","a monthly community programme report","Laporan bulanan"),c("ringkasan pekeliling untuk taklimat staf","a circular summary for a staff briefing","Ringkas pekeliling"),c("rancangan pengajaran harian TABIKA","a TABIKA daily lesson plan","RPH TABIKA")]},
+    K:{s:"Sumber",lb:"Sumber yang ada",q:"Bahan apa yang anda boleh beri?",ph:"cth. minit mesyuarat yang akan saya tampal",ch:[c("nota dan minit mesyuarat yang akan saya tampal","meeting notes and minutes that I will paste","Nota & minit"),c("dokumen dalam NotebookLM","documents in NotebookLM","Dokumen NotebookLM"),c("tiada sumber, guna pengetahuan umum","no sources, use general knowledge","Tiada sumber")]},
+    F:{s:"Format",lb:"Format hasil",q:"Hasil akhir dalam bentuk apa?",ph:"cth. surat rasmi format kerajaan",ch:[c("surat rasmi format kerajaan","an official letter in Malaysian government format","Surat rasmi"),c("jadual","a table","Jadual"),c("senarai poin bernombor","a numbered list","Senarai poin"),c("teks ringkas satu muka surat","a short one-page text","Teks 1 muka")]}},
+  x:[{id:"aud",lb:"Audiens",w:8,ch:AUD},
+     {id:"nada",lb:"Nada",w:6,ch:NADA},
+     {id:"bhs",lb:"Bahasa hasil",w:6,ch:BHS},
+     {id:"kek",lb:"Kekangan",w:8,multi:1,ch:[c("Jangan minta atau guna data peribadi seperti No. KP dan telefon","Do not ask for or use personal data such as IC or phone numbers","Tiada data peribadi"),c("Jangan guna dokumen TERHAD atau SULIT","Do not use RESTRICTED or CONFIDENTIAL documents","Tiada dokumen terperingkat"),c("Gunakan ejaan dan istilah DBP","Use DBP spelling and terminology","Ejaan DBP")]}],
+  pro:{w:6,max:18,q:"Disiplin anti-tekaan (disyorkan sentiasa hidup)",ch:[c("Tanya maksimum 3 soalan dahulu jika maklumat penting tiada, dan tunggu jawapan saya","Ask at most 3 questions first if key information is missing, and wait for my answers"),c("Labelkan fakta penting: [Disahkan], [Andaian] atau [Tidak ditemui]","Label key facts: [Confirmed], [Assumption] or [Not found]"),c("Jangan reka nama, tarikh, angka, pautan atau petikan","Never invent names, dates, figures, links or quotes"),c("Semak semula prompt sebagai penyemak bebas sebelum memberi versi akhir","Review the prompt as an independent reviewer before giving the final version")]},
+  ex:[{P:"pembina prompt yang teliti dan tidak meneka",T:"draf surat jemputan rasmi kepada Ketua Kampung",K:"nota dan minit mesyuarat yang akan saya tampal",F:"surat rasmi format kerajaan",aud:"penduduk kampung dan Ketua Kampung",nada:"rasmi dan sopan",bhs:"Bahasa Melayu standard",kek:[0,2],pro:[0,1,2,3]},
+      {P:"jurulatih AI untuk penjawat awam",T:"rancangan pengajaran harian TABIKA",K:"tiada sumber, guna pengetahuan umum",F:"jadual",aud:"Pendidik Masyarakat TABIKA KEMAS",nada:"mesra dan ceria",bhs:"Bahasa Melayu standard",kek:[0],pro:[0,1,2,3]}],
+  build(v,m,p,bm){const B=[];
+    if(v.P)B.push({c:"P",k:"P",b:(bm?"Anda ialah ":"You are ")+dot(v.P)});
+    if(v.T||v.K||v.F)B.push({c:"X",k:"obj",h:bm?"MATLAMAT":"OBJECTIVE",b:bm?"Tukar idea kasar saya kepada satu prompt akhir yang jelas, boleh disalin ke mana-mana alat AI dan jujur tentang perkara yang tidak diketahui.":"Turn my rough idea into one final prompt that is clear, can be pasted into any AI tool and is honest about what it does not know."});
+    B.push(S1("T","TUGASAN UNTUK PROMPT AKHIR","TASK FOR THE FINAL PROMPT",v.T,bm),S1("K","SUMBER","SOURCES",v.K,bm),S1("X","AUDIENS","AUDIENCE",v.aud,bm,"aud"));
+    B.push(L1("F","FORMAT HASIL PROMPT AKHIR","OUTPUT FORMAT OF THE FINAL PROMPT",[v.F&&{c:"F",k:"F",t:cap(v.F)},I("nada","Nada: ","Tone: ",v.nada,bm),I("bhs","Bahasa: ","Language: ",v.bhs,bm)],bm));
+    B.push(L1("X","KEKANGAN","CONSTRAINTS",m.kek.map(t=>({c:"X",k:"kek",t})),bm));
+    B.push(L1("X","PERATURAN FAKTA","FACT RULES",p.map(t=>({c:"X",k:"pro",t})),bm));
+    if(v.T)B.push(L1("X","LANGKAH KERJA","WORK STEPS",(bm?["Bina prompt akhir dengan blok: peranan, konteks, arahan, peraturan dan format hasil","Tambah satu contoh jawapan yang baik jika tugasan mudah disalah faham","Gunakan ayat pendek dan terus; buang langkah yang tidak membantu"]:["Build the final prompt with these blocks: role, context, instructions, rules and output format","Add one example of a good answer if the task is easy to misunderstand","Use short, direct sentences; drop steps that do not help"]).map(t=>({c:"X",k:"lk",t})),bm));
+    if(v.T)B.push(L1("X","HASIL YANG SAYA MAHU","WHAT I WANT BACK",(bm?["Ringkasan 2 baris tentang fungsi prompt","Prompt akhir dalam satu blok untuk disalin","Senarai andaian yang dibuat","3 kelemahan prompt ini dan cara membaikinya"]:["A 2-line summary of what the prompt does","The final prompt in one copy-ready block","A short list of assumptions made","The 3 weakest points of the prompt and how to fix each"]).map(t=>({c:"X",k:"hs",t})),bm));
     return B}}
 };
 
@@ -555,7 +581,7 @@ sumber:{ic:"📚",n:"Sumber",d:"Soal jawab dokumen (NotebookLM)",nv:"",tools:[TO
  for(const t of Object.keys(TY)){const add=A[t];if(!add)continue;for(const f of Object.keys(add)){const tgt=TY[t].core[f]||(TY[t].x.find(x=>x.id===f)||{});if(tgt.ch)push(tgt.ch,add[f])}}
 })();
 
-const ORDER=["teks","imej","video","slaid","audio","sumber"];
+const ORDER=["teks","imej","video","slaid","audio","sumber","meta"];
 
 /* terjemahan butiran contoh (supaya versi English lengkap) */
 const EXEN={

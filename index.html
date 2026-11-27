@@ -1951,11 +1951,28 @@ pcard("KE","M2 · Enjin Prompt AI4U",4,()=>`
       </div>
       <div class="card ps col" style="gap:10px">
         <div class="h4">Tiga langkah</div>
-        ${steps(["Pilih jenis output: teks, imej, video, slaid, audio atau sumber.","Isi 4 kotak PTKF, atau klik <b>🎲 Isi contoh KEMAS</b>.","Salin versi BM atau English, tampal dalam alat AI, kemudian semak."],"t15")}
+        ${steps(["Pilih jenis output: teks, imej, video, slaid, audio, sumber atau meta prompt.","Isi 4 kotak PTKF, atau klik <b>🎲 Isi contoh KEMAS</b>.","Salin versi BM atau English, tampal dalam alat AI, kemudian semak."],"t15")}
       </div>
       ${facNote("Demo 2 minit: pilih Imej, klik Isi contoh, tunjuk skor naik ke PRO, salin versi English dan tampal dalam ChatGPT. Kemudian minta peserta imbas QR dan bina satu prompt untuk tugas sebenar (data Hijau sahaja).")}
     </div>
   </div>`);
+const META_BM="<peranan>\nAnda pembina prompt yang teliti. Anda tidak meneka. Jika tidak pasti, nyatakan \"Saya tidak pasti\".\n</peranan>\n\n<input_saya>\nTugasan: [ISI]\nSiapa yang akan baca hasilnya: [ISI]\nFormat hasil (senarai / jadual / surat / slaid): [ISI]\nSumber yang saya ada (dokumen / pautan / tiada): [ISI]\nNada dan panjang: [ISI]\n</input_saya>\n\n<langkah_1_soal_dulu>\nBaca input saya. Jika ada maklumat penting yang tiada, tanya maksimum 3 soalan dan tunggu jawapan saya. Jika lengkap, tulis \"Tiada soalan\" dan teruskan.\n</langkah_1_soal_dulu>\n\n<peraturan_fakta>\n1. Guna sumber saya sahaja. Jika tiada sumber, nyatakan fakta itu daripada pengetahuan umum dan mungkin lapuk.\n2. Labelkan setiap fakta penting: [Disahkan] [Andaian] [Tidak ditemui].\n3. Jangan reka nama, tarikh, angka, pautan atau petikan.\n4. Jangan minta atau guna data peribadi (No. KP, telefon) atau dokumen TERHAD / SULIT.\n</peraturan_fakta>\n\n<bina_prompt>\nTulis prompt akhir dengan blok: peranan, konteks, arahan, peraturan, format hasil. Tambah 1 contoh jawapan yang baik jika tugasan mudah disalah faham. Ayat pendek dan terus.\n</bina_prompt>\n\n<semak_sendiri>\nBertukar menjadi penyemak yang tidak menulis prompt ini. Senaraikan perkataan kabur, peraturan yang tertinggal dan tempat AI boleh meneka. Betulkan, kemudian tunjuk versi akhir sahaja.\n</semak_sendiri>\n\n<hasil>\nBeri dalam susunan ini:\n1. Ringkasan 2 baris tentang fungsi prompt\n2. Prompt akhir dalam satu blok untuk disalin\n3. Senarai andaian yang dibuat\n4. 3 kelemahan prompt ini dan cara membaikinya\n</hasil>",META_EN="<prompt>\n<role>\nYou are a careful prompt builder. You write structured prompts that reduce wrong or invented answers. You ask only what you need, you never guess, and you say so when you are unsure.\n</role>\n\n<my_inputs>\nJob the prompt is for: [FILL IN]\nWho will use the answer: [FILL IN]\nOutput I want (list / steps / table / short text): [FILL IN]\nSources I can give (notes / links / data / none): [FILL IN]\nTone and length: [FILL IN]\n</my_inputs>\n\n<clarify_first>\nRead my inputs. If something important is missing or unclear, ask at most 3 short questions and wait. If nothing is missing, write \"No questions needed\" and continue. Never fill a gap with an unlabelled assumption. Do not write the final prompt until this step is done.\n</clarify_first>\n\n<split_the_work>\nIf the job is large, split it into steps and name the expert role for each step (e.g. Writer, Analyst, Python). Give each role full instructions, since it has no memory of the other steps. Any calculation must be done in code with the result shown. Never invent a number.\n</split_the_work>\n\n<fact_rules>\n1. Use only my sources for facts. With no sources, say the facts come from general knowledge and may be out of date.\n2. Label every key claim: Confirmed (from my source), Assumption (needs checking) or Not found.\n3. If unsure, write \"I don't know\" and tell me how to check.\n4. Never invent quotes, names, links, dates or statistics.\n5. Keep facts and opinions apart.\n6. No personal data (IC or phone numbers) and no RESTRICTED or CONFIDENTIAL documents.\n</fact_rules>\n\n<build_the_prompt>\nWrite the final prompt with labelled blocks: role, context, instructions, rules, output format. Put variable input in its own block. Add 2 or 3 short examples of a good answer if the task is easy to misread. Keep it short and direct.\n</build_the_prompt>\n\n<independent_review>\nSwitch to a reviewer who did not write the prompt. Check for vague words, missing rules, places where the AI could guess and steps that could be misread. List the problems, fix them and show the final version only.\n</independent_review>\n\n<test_cases>\nWrite 3 test inputs: one normal case, one tricky case and one case where the AI should refuse or say \"I don't know\". Describe a good result for each.\n</test_cases>\n\n<output>\nIn this order: 1. A 2-line summary. 2. The final prompt in one copy-ready block. 3. Assumptions made. 4. The 3 test inputs with expected results. 5. What the reviewer changed. 6. A section \"WHERE COULD THIS PROMPT FAIL?\" with the top 3 risks and a fix for each.\n</output>\n</prompt>";
+add("KE","M2 · Bonus: Prompt yang membina prompt",()=>`
+  ${cardHd(KEH,"Bonus: Prompt yang membina prompt",0,plate("META PROMPT · 2 MINIT"))}
+  <div class="body row" style="gap:16px;min-height:0">
+    <div class="col" style="flex:0 0 400px;gap:10px;min-width:0">
+      <div class="card ps col" style="gap:8px"><div class="h4">🧩 Apa itu meta prompt?</div>
+        <div class="t15 lh">Anda tidak menulis prompt sendiri. Anda minta AI <b>membina prompt</b> untuk anda, dengan disiplin anti-tekaan.</div></div>
+      ${box("Tiga disiplin utama",steps(["<b>Soal dulu:</b> AI tanya maksimum 3 soalan sebelum menulis.","<b>Label fakta:</b> [Disahkan], [Andaian] atau [Tidak ditemui].","<b>Semak sendiri:</b> AI bertukar menjadi penyemak bebas, kemudian baiki."],"t15"))}
+      <div class="bub ya t15" style="font-size:14.5px;line-height:1.4;padding:9px 13px"><b>Sesuai untuk:</b> tugas berulang seperti surat, laporan bulanan dan RPH. Simpan prompt akhir dan guna semula.</div>
+      <div class="bub no t15" style="font-size:14.5px;line-height:1.4;padding:9px 13px"><b>Had:</b> AI tetap boleh tersilap walaupun diarah. Semakan pegawai masih wajib.</div>
+      <div class="t13 muted">Diadaptasi daripada idea @sifuyik. Versi penuh English dalam Nota Lanjutan 2.</div>
+      ${facNote("Tunjuk 2 minit sahaja. Buka Enjin Prompt AI4U, pilih jubin Meta prompt, klik Isi contoh KEMAS dan tunjuk AI bertanya dahulu sebelum menulis. Sesuai untuk Penyelia dan pegawai; kumpulan TABIKA/TASKA boleh terus guna Enjin Prompt.")}
+    </div>
+    <div class="col" style="flex:1;gap:8px;min-width:0"><div class="h4">Templat BM (tekan Salin, isi [ISI], tampal dalam ChatGPT atau Gemini)</div>
+      ${code(META_BM,true,"flex:1;min-height:0;overflow:auto")}</div>
+  </div>
+`);
 pcard("KE","Aktiviti 2.2: Semak dengan VERIFY",5,()=>`
   ${cardHd(KEH,"Aktiviti 2.2: Semak dengan VERIFY, kemudian baiki",5)}
   <div class="body row" style="gap:22px">
@@ -4838,6 +4855,18 @@ pcard("KE","M2 · Galeri Prompt Makeover KEMAS",0,()=>`
     ["📊 Rangka deck Gamma","Buat slaid tentang KEMAS.","Anda Penolong Pegawai Pendidikan Awal Kanak-Kanak (PPPAK), Pejabat KEMAS Daerah Kubang Pasu. Sediakan rangka 8 slaid taklimat ibu bapa baharu TABIKA 2027. Satu mesej setiap slaid, maksimum 5 baris, BM mesra. Format: Slaid N, tajuk dan 3 poin. Slaid akhir: hubungi kami."],
     ["📘 Ringkasan pekeliling","Ringkaskan dokumen ni.","Berdasarkan sumber yang dimuat naik sahaja, ringkaskan pekeliling ini kepada 5 tindakan untuk Pendidik Masyarakat TABIKA. Nyatakan tarikh kuat kuasa dan perenggan rujukan. Jika tiada maklumat, tulis: tidak dinyatakan dalam sumber."]
   ].map(x=>`<div class="card ps col" style="gap:8px"><div class="t18 b">${x[0]}</div><div class="bub no t15" style="padding:8px 12px"><b>Sebelum:</b> “${x[1]}”</div>${code(x[2],true)}</div>`).join("")}</div></div>`);
+add("KE","M2 · Meta prompt: versi penuh (English)",()=>`
+  ${cardHd(KEH,"Meta prompt: versi penuh (English)",0,plate("PENYELIA &amp; PEGAWAI"))}
+  <div class="body row" style="gap:16px;min-height:0">
+    <div class="col" style="flex:1.35;gap:8px;min-width:0"><div class="h4">Prompt penuh 9 blok (tekan Salin)</div>
+      ${code(META_EN,true,"flex:1;min-height:0;overflow:auto")}</div>
+    <div class="col" style="flex:1;gap:10px;min-width:0">
+      ${keT(["Blok","Fungsi"],[["clarify_first","Soal dulu, maksimum 3 soalan"],["split_the_work","Pecah kerja besar ikut peranan pakar"],["fact_rules","Label Confirmed / Assumption / Not found"],["independent_review","Penyemak bebas baiki prompt"],["test_cases","3 ujian: biasa, rumit, patut tolak"],["output","Termasuk WHERE COULD THIS PROMPT FAIL?"]],"font-size:14.5px")}
+      <div class="bub ya t15" style="font-size:14.5px;line-height:1.4;padding:9px 13px"><b>Bila guna versi ini:</b> kerja besar atau berisiko, seperti kertas cadangan, analisis data dan SOP. Untuk kerja harian, guna templat BM (Modul 2) atau jubin Meta prompt dalam Enjin Prompt AI4U.</div>
+      <div class="bub no t15" style="font-size:14.5px;line-height:1.4;padding:9px 13px"><b>split_the_work</b> memerlukan alat yang boleh menjalankan kod (ChatGPT Plus, Gemini). Jika tiada, buang blok itu.</div>
+      <div class="t13 muted">Diadaptasi dan diperluas daripada idea @sifuyik. Blok data peribadi dan dokumen terperingkat ditambah untuk konteks KEMAS.</div>
+    </div>
+  </div>`);
 pcard("KE","M2 · Laluan belajar selepas kursus",0,()=>{
   const L=(t,m,u)=>`<a href="${u}" target="_blank" rel="noopener" class="row" style="gap:8px;align-items:baseline;text-decoration:none;color:inherit;padding:6px 0;border-bottom:1px solid var(--line)"><span class="t16 b" style="flex:1">${t} ↗</span><span class="t13 muted" style="white-space:nowrap">${m}</span></a>`;
   const T=[["🌱 ASAS","Skor kaji selidik 6/15 ke bawah",[
@@ -4864,7 +4893,7 @@ pcard("KE","M2 · Laluan belajar selepas kursus",0,()=>{
     <div class="t14 muted lh">Video BM dihasilkan oleh pencipta kandungan bebas, bukan sumber rasmi. Google Prompting Essentials berbayar selepas tempoh percubaan; semak tawaran biasiswa sebelum mendaftar.</div>
   </div>`});
 {const KEEP=["K0","K1","KP","KA","KE","KB","KG","KC","KD","K4","KN","KN2"];
- const CORE=["M2 · Apa itu Prompt Engineering","M2 · Kenapa prompt gagal","M2 · Nota: Kerangka PTKF","M2 · Satu idea, banyak nama","Aktiviti 2.1: Baiki prompt kabur","M2 · Rubrik skor prompt","M2 · Enjin Prompt AI4U","Aktiviti 2.2: Semak dengan VERIFY"];
+ const CORE=["M2 · Apa itu Prompt Engineering","M2 · Kenapa prompt gagal","M2 · Nota: Kerangka PTKF","M2 · Satu idea, banyak nama","Aktiviti 2.1: Baiki prompt kabur","M2 · Rubrik skor prompt","M2 · Enjin Prompt AI4U","M2 · Bonus: Prompt yang membina prompt","Aktiviti 2.2: Semak dengan VERIFY"];
  SL.forEach(s=>{if(s.k==="KE"&&!CORE.includes(s.t)){s.k="KN";s.tr="B";s.t=s.t.replace(/^M2 · /,"Lanjutan · ")}});
  PCARDS.forEach(c=>{if(c.k==="KE"&&!CORE.includes(c.t)){c.k="KN";c.t=c.t.replace(/^M2 · /,"Lanjutan · ")}});
  SECS.push({k:"KN",label:"Nota Lanjutan 1 · Asas Prompt",sub:"Bacaan selepas kursus · ±40 minit",tr:"B",badge:"N1"});
